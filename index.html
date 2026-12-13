@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080809">
+  <title>spwan sever!@clipedbyhighway</title>
+  <style>
+    :root {
+      --bg: #080809;
+      --panel: #121214;
+      --panel-2: #19191c;
+      --red: #741528;
+      --red-bright: #b51f3e;
+      --text: #f4f1f2;
+      --muted: #b9b2b5;
+      --line: #392027;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        repeating-linear-gradient(
+          135deg,
+          transparent 0 95px,
+          rgba(116, 21, 40, .17) 96px 103px,
+          transparent 104px 190px
+        ),
+        var(--bg);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+
+    a { color: #f3a1b1; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(8, 8, 9, .95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: .04em;
+      overflow-wrap: anywhere;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: .94rem;
+    }
+
+    nav a:hover { color: #ff9caf; }
+
+    button, .button {
+      border: 1px solid #9d2942;
+      border-radius: 10px;
+      background: var(--red);
+      color: white;
+      padding: 10px 15px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    button:hover, .button:hover { background: var(--red-bright); }
+
+    button.secondary, .button.secondary {
+      background: var(--panel-2);
+      border-color: #514149;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #ff91a7;
+      outline-offset: 3px;
+    }
+
+    .notice {
+      margin: 22px auto 0;
+      padding: 12px 16px;
+      border: 1px solid #84502a;
+      border-radius: 10px;
+      background: #24170e;
+      color: #ffe2c1;
+    }
+
+    .hero {
+      padding: 78px 0 55px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #e38b9e;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 12px auto;
+      max-width: 900px;
+      color: #fff;
+      font-size: clamp(2.3rem, 8vw, 5.3rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      overflow-wrap: anywhere;
+      text-shadow: 0 0 28px rgba(181, 31, 62, .38);
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 18px auto 26px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    section { padding: 38px 0; }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+
+    .panel {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(18, 18, 20, .94);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .schedule p { margin: 7px 0; }
+
+    .gamertag {
+      display: inline-block;
+      margin: 10px 0 16px;
+      padding: 7px 12px;
+      border: 1px solid #693040;
+      border-radius: 8px;
+      background: #1d1115;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .product {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    .product-art {
+      min-height: 125px;
+      display: grid;
+      place-items: center;
+      margin: -22px -22px 18px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(116, 21, 40, .55), transparent 60%),
+        #171316;
+      font-size: 3.7rem;
+    }
+
+    .product h3 { margin: 0; font-size: 1.2rem; }
+
+    .price {
+      margin: 4px 0 10px;
+      color: #ff9caf;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .product ul {
+      padding-left: 20px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .product li { margin: 3px 0; }
+
+    .product button { width: 100%; }
+
+    .small {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .cart-box {
+      position: fixed;
+      inset: 0 0 0 auto;
+      z-index: 10;
+      width: min(420px, 100%);
+      padding: 22px;
+      overflow-y: auto;
+      border-left: 1px solid var(--line);
+      background: #0d0d0f;
+      box-shadow: -20px 0 50px rgba(0, 0, 0, .5);
+    }
+
+    .cart-box[hidden] { display: none; }
+
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-row strong { display: block; }
+
+    .cart-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cart-controls button {
+      min-width: 38px;
+      padding: 5px 10px;
+    }
+
+    .cart-total {
+      margin: 18px 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      .nav { justify-content: center; }
+      nav { justify-content: center; }
+      .hero { padding-top: 55px; }
+      .panel { padding: 18px; }
+      .product-art { margin: -18px -18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">spwan sever!@clipedbyhighway</a>
+      <nav aria-label="Main navigation">
+        <a href="#join">How to Join</a>
+        <a href="#shop">Shop</a>
+        <a href="#community">Community</a>
+        <a href="#help">Help</a>
+        <button id="openCart" type="button">
+          Cart (<span id="cartCount">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice">
+      <strong>Demo shop:</strong> this GitHub-only version does not take payments or send orders.
+    </div>
+
+    <section class="hero" id="home">
+      <div class="eyebrow">Bedrock open world</div>
+      <h1>spwan sever!@clipedbyhighway</h1>
+      <p>
+        Welcome to the SPWAN website—one special player, one special place.
+        Add me, explore the shop, and have fun!
+      </p>
+      <div class="actions">
+        <a class="button" href="#join">Play with me</a>
+        <a class="button secondary" href="#shop">Browse the shop</a>
+      </div>
+      <p class="small">YouTube: <strong>pe1qu1nh1ppy</strong></p>
+    </section>
+
+    <section id="join">
+      <h2>How to Join</h2>
+      <p class="lead">Add my Bedrock gamertag, then join while I’m online.</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Your gamertag</h3>
+          <div class="gamertag" id="gamertag">clipedbyhighway</div>
+          <button class="secondary" id="copyGamertag" type="button">Copy gamertag</button>
+          <p class="small" id="copyMessage" aria-live="polite"></p>
+        </div>
+        <div class="panel schedule">
+          <h3>When I’m usually on</h3>
+          <p><strong>Monday, Tuesday, Wednesday, Friday:</strong></p>
+          <p>7:00–8:00 a.m. and 3:00–8:30 p.m. Eastern Time</p>
+          <p><strong>Thursday:</strong> No play time</p>
+          <p><strong>Weekends:</strong> Almost all day</p>
+          <p class="small">You can join my world only while I’m online.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <h2>Loot Shop</h2>
+      <p class="lead">
+        Prices are in U.S. dollars. Add items to the demo cart; checkout is not connected.
+        Kit quantities are not specified except where listed.
+      </p>
+      <div class="grid" id="products"></div>
+    </section>
+
+    <section id="community">
+      <h2>Community</h2>
+      <div class="panel">
+        <p>Join the Discord for help and to connect with the community.</p>
+        <a class="button" href="https://discord.gg/U34dbRMUAr"
+           target="_blank" rel="noopener noreferrer">Open Discord</a>
+        <p class="small">
+          Website accounts, public chat, friend requests, and private messages
+          are not available in this GitHub-only version.
+        </p>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <div class="panel">
+        <p>For help joining or questions about the site, contact me on Discord.</p>
+        <a class="button" href="https://discord.gg/U34dbRMUAr"
+           target="_blank" rel="noopener noreferrer">Get help on Discord</a>
+        <p class="small">
+          Password recovery and website support forms are not available because
+          this version has no account system or backend.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-box" id="cartBox" aria-label="Shopping cart" hidden>
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button class="secondary" id="closeCart" type="button">Close</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
+    <button id="checkout" type="button">Checkout</button>
+    <p class="small" id="checkoutMessage" aria-live="polite">
+      Demo only—no payment will be taken and no order will be sent.
+    </p>
+  </aside>
+
+  <footer>
+    <div class="wrap">
+      <p>spwan sever!@clipedbyhighway · Bedrock · Eastern Time</p>
+      <p class="small">Static GitHub Pages site. No accounts, payments, or live chat.</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: "dia-kit", name: "Dia Kit", price: 200, art: "💎🛡️",
+        items: ["Diamond weapons and armor", "Totems", "Ender pearls",
+          "Wind charges", "Regular golden apples", "3 enchanted golden apples"]
+      },
+      {
+        id: "neth-kit", name: "Neth Kit", price: 500, art: "⚔️🟣",
+        items: ["Netherite armor and tools", "Totems", "20 enchanted golden apples",
+          "Ender pearls", "Wind charges", "End crystals", "Obsidian"]
+      },
+      {
+        id: "mace-kit", name: "Mace Kit", price: 300, art: "🔨🌪️",
+        items: ["A mace", "Enchanted books for the mace", "Wind charges",
+          "Totems", "Ender pearls"]
+      },
+      {
+        id: "ninja-kit", name: "Ninja Kit", price: 400, art: "🥷⚔️",
+        items: ["Netherite sword", "Wind charges", "Ender pearls", "Totems"]
+      },
+      {
+        id: "ores-crate", name: "Ores Crate", price: 200, art: "⛏️💰",
+        items: ["2 netherite ingots", "2 stacks of gold blocks",
+          "4 stacks of diamonds", "5 stacks of iron ingots", "1 stack of coal"]
+      },
+      {
+        id: "armor-crate", name: "Armor Crate", price: 50, art: "🛡️✨",
+        items: ["One full diamond armor set", "One full iron armor set",
+          "One full gold armor set", "One full leather armor set"]
+      },
+      {
+        id: "weapons-crate", name: "Weapons Crate", price: 100, art: "🪓⛏️",
+        items: ["Diamond axe and pickaxe", "Iron axe and pickaxe",
+          "Gold axe and pickaxe", "Stone axe and pickaxe"]
+      }
+    ];
+
+    const money = cents => "$" + (cents / 100).toFixed(2);
+    const productRoot = document.getElementById("products");
+    let cart = {};
+
+    try {
+      cart = JSON.parse(localStorage.getItem("spwan-demo-cart") || "{}") || {};
+    } catch {
+      cart = {};
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("spwan-demo-cart", JSON.stringify(cart));
+      } catch {}
+    }
+
+    function renderProducts() {
+      productRoot.innerHTML = products.map(product => `
+        <article class="panel product">
+          <div class="product-art" aria-hidden="true">${product.art}</div>
+          <h3>${product.name}</h3>
+          <div class="price">${money(product.price)}</div>
+          <ul>${product.items.map(item => `<li>${item}</li>`).join("")}</ul>
+          <button type="button" data-add="${product.id}">Add to Cart</button>
+        </article>
+      `).join("");
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart).filter(([, quantity]) => quantity > 0);
+      const count = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
+      const total = entries.reduce((sum, [id, quantity]) => {
+        const product = products.find(item => item.id === id);
+        return sum + (product ? product.price * quantity : 0);
+      }, 0);
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = money(total);
+
+      if (!entries.length) {
+        document.getElementById("cartItems").innerHTML =
+          '<p class="small">Your cart is empty.</p>';
+        return;
+      }
+
+      document.getElementById("cartItems").innerHTML = entries.map(([id, quantity]) => {
+        const product = products.find(item => item.id === id);
+        if (!product) return "";
+        return `
+          <div class="cart-row">
+            <strong>${product.name}</strong>
+            <span>${money(product.price)} each</span>
+            <div class="cart-controls">
+              <button type="button" data-change="${id}" data-by="-1"
+                aria-label="Remove one ${product.name}">−</button>
+              <span>Qty: ${quantity}</span>
+              <button type="button" data-change="${id}" data-by="1"
+                aria-label="Add one ${product.name}">+</button>
+              <button class="secondary" type="button" data-remove="${id}">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    productRoot.addEventListener("click", event => {
+      const id = event.target.dataset.add;
+      if (!id) return;
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      renderCart();
+      document.getElementById("checkoutMessage").textContent =
+        "Added to your demo cart. Checkout is not connected.";
+    });
+
+    document.getElementById("cartItems").addEventListener("click", event => {
+      const id = event.target.dataset.change;
+      const removeId = event.target.dataset.remove;
+
+      if (id) {
+        cart[id] = (cart[id] || 0) + Number(event.target.dataset.by);
+        if (cart[id] <= 0) delete cart[id];
+      }
+      if (removeId) delete cart[removeId];
+
+      saveCart();
+      renderCart();
+    });
+
+    document.getElementById("openCart").addEventListener("click", () => {
+      document.getElementById("cartBox").hidden = false;
+    });
+
+    document.getElementById("closeCart").addEventListener("click", () => {
+      document.getElementById("cartBox").hidden = true;
+    });
+
+    document.getElementById("checkout").addEventListener("click", () => {
+      document.getElementById("checkoutMessage").textContent =
+        "Demo only: Cash App checkout is not connected, so no payment or order was made.";
+    });
+
+    document.getElementById("copyGamertag").addEventListener("click", async () => {
+      const message = document.getElementById("copyMessage");
+      try {
+        await navigator.clipboard.writeText("clipedbyhighway");
+        message.textContent = "Gamertag copied!";
+      } catch {
+        message.textContent = "Select and copy the gamertag shown above.";
+      }
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
